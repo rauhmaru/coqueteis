@@ -65,7 +65,7 @@ function MixologiaIndex() {
           </Link>
           <div>
             <Link to="/mixologia/super-suco" className="inline-flex items-center rounded-md border border-primary px-4 py-2 text-sm text-primary hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring">
-              Calculadora de super suco de limão
+              Calculadora de super suco de cítricos
             </Link>
           </div>
         </section>

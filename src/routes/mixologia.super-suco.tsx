@@ -5,10 +5,11 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { calcularSuperSuco, formatarGramas, lerPesoCasca, passosSuperSuco } from "@/lib/super-suco";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { calcularSuperSuco, citricosSuperSuco, formatarGramas, lerPesoCasca, passosSuperSuco, type CitricoSuperSuco } from "@/lib/super-suco";
 
-const titulo = "Super suco de limão-taiti — Destilados & Coquetéis";
-const descricao = "Calcule água, ácido cítrico e ácido málico pelo peso das cascas de limão-taiti e acompanhe o preparo com etapas marcáveis.";
+const titulo = "Super suco de cítricos — Destilados & Coquetéis";
+const descricao = "Calcule super suco de limão-taiti, limão-siciliano e laranja pelo peso das cascas, com proporções específicas e etapas marcáveis.";
 const url = "https://coqueteis.lovable.app/mixologia/super-suco";
 
 export const Route = createFileRoute("/mixologia/super-suco")({
@@ -30,11 +31,13 @@ export const Route = createFileRoute("/mixologia/super-suco")({
 
 function SuperSuco() {
   const [peso, setPeso] = useState("65");
+  const [tipo, setTipo] = useState<CitricoSuperSuco>("lime");
   const [feitos, setFeitos] = useState<number[]>([]);
   const [pronto, setPronto] = useState(false);
   useEffect(() => setPronto(true), []);
-  const receita = calcularSuperSuco(lerPesoCasca(peso));
-  const passos = receita ? passosSuperSuco(receita) : [];
+  const citrico = citricosSuperSuco[tipo];
+  const receita = calcularSuperSuco(lerPesoCasca(peso), tipo);
+  const passos = receita ? passosSuperSuco(receita, tipo) : [];
   const concluido = feitos.length === 6;
 
   return (
@@ -44,20 +47,29 @@ function SuperSuco() {
         <Link to="/mixologia" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"><ArrowLeft className="size-4" aria-hidden="true" /> Voltar à Mixologia</Link>
         <header className="max-w-2xl space-y-3">
           <p className="text-xs uppercase tracking-[0.25em] text-primary">Laboratório do bar</p>
-          <h1 className="font-serif text-4xl sm:text-5xl">Super suco de limão-taiti</h1>
-          <p className="text-muted-foreground">Aproveite as cascas e os óleos aromáticos do limão. Pese o que você tem e prepare sua receita, uma etapa de cada vez.</p>
+          <h1 className="font-serif text-4xl sm:text-5xl">Super suco de cítricos</h1>
+          <p className="text-muted-foreground">Escolha entre limão-taiti, limão-siciliano e laranja. Aproveite as cascas e seus óleos aromáticos com a fórmula certa para cada fruta.</p>
         </header>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <section aria-labelledby="calculadora-titulo" className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6">
             <div className="flex items-center gap-3"><Scale className="size-5 text-primary" aria-hidden="true" /><h2 id="calculadora-titulo" className="font-serif text-2xl">Quanto de casca você tem?</h2></div>
             <div className="space-y-2">
-              <label htmlFor="peso-cascas" className="text-sm font-medium">Peso das cascas de limão-taiti (g)</label>
+              <label htmlFor="tipo-citrico" className="text-sm font-medium">Tipo de cítrico</label>
+              <Select value={tipo} onValueChange={(valor) => { if (valor === "lime" || valor === "lemon" || valor === "orange") { setTipo(valor); setFeitos([]); } }}>
+                <SelectTrigger id="tipo-citrico" disabled={!pronto} className="h-12"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {Object.entries(citricosSuperSuco).map(([chave, item]) => <SelectItem key={chave} value={chave}>{item.nome}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="peso-cascas" className="text-sm font-medium">Peso das cascas de {citrico.nome.toLocaleLowerCase("pt-BR")} (g)</label>
               <Input id="peso-cascas" type="text" inputMode="decimal" value={peso} aria-invalid={!receita} aria-describedby="peso-ajuda" className="h-12 text-lg" onChange={(event) => { setPeso(event.target.value); setFeitos([]); }} />
               <p id="peso-ajuda" className="text-sm text-muted-foreground">Pese apenas a parte colorida da casca, sem a parte branca.</p>
             </div>
             {!receita ? <p role="alert" className="text-sm text-destructive">Informe um peso maior que zero em gramas. Você pode usar vírgula ou ponto decimal.</p> : (
               <div aria-live="polite" aria-atomic="true" className="space-y-4 border-t border-border pt-5">
-                <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Adicione às suas cascas</h3>
+                <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Adicione às suas cascas · {citrico.nome}</h3>
                 <dl className="space-y-3">
                   {[{ nome: "Ácido cítrico", valor: receita.citrico, icone: FlaskConical }, { nome: "Ácido málico", valor: receita.malico, icone: FlaskConical }, { nome: "Água", valor: receita.agua, icone: Droplets }].map(({ nome, valor, icone: Icone }) => (
                     <div key={nome} className="flex items-center justify-between gap-3 rounded-lg bg-muted/50 p-3">
@@ -67,7 +79,9 @@ function SuperSuco() {
                   ))}
                 </dl>
                 <p className="text-sm text-muted-foreground">Todos os valores são pesos em gramas, inclusive a água. Use uma balança de precisão e ácidos próprios para uso alimentício.</p>
-                <p className="text-xs text-muted-foreground">Por 1 g de casca: 0,66 g de ácido cítrico, 0,33 g de ácido málico e 16,66 g de água. Resultados arredondados para uma casa decimal.</p>
+                <p className="text-xs text-muted-foreground">Por 1 g de casca: {new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(citrico.citrico)} g de ácido cítrico, {new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(citrico.malico)} g de ácido málico e 16,66 g de água. Resultados arredondados para uma casa decimal.</p>
+                {tipo === "lemon" && <p className="text-sm text-muted-foreground">O limão-siciliano não precisa de ácido málico: use apenas ácido cítrico.</p>}
+                {tipo === "orange" && <p className="rounded-lg border border-border bg-muted/50 p-3 text-sm">Esta fórmula de laranja é uma base ácida para coquetéis, não equivale ao suco de laranja doce. Teste uma pequena quantidade antes de substituir o suco fresco.</p>}
               </div>
             )}
           </section>
@@ -79,7 +93,7 @@ function SuperSuco() {
                 <Button variant="outline" size="sm" disabled={!pronto || feitos.length === 0} onClick={() => setFeitos([])}>Reiniciar etapas</Button>
               </div>
               <progress className="h-2 w-full accent-primary" value={feitos.length} max={6} aria-label="Progresso do preparo" />
-              <p className="text-sm text-muted-foreground">Marque cada etapa ao terminar. Alterar o peso reinicia as marcações; elas valem enquanto esta página estiver aberta.</p>
+              <p className="text-sm text-muted-foreground">Marque cada etapa ao terminar. Alterar o peso ou o cítrico reinicia as marcações; elas valem enquanto esta página estiver aberta.</p>
             </div>
             {receita ? <ol className="space-y-3">
               {passos.map((passo, indice) => (
@@ -100,7 +114,7 @@ function SuperSuco() {
         </div>
         <footer className="space-y-2 border-t border-border pt-6 text-sm text-muted-foreground">
           <p>Você também vai precisar de pote com tampa, liquidificador, peneira fina e garrafa limpa.</p>
-          <p>Fórmula e preparo de limão-taiti baseados no <a href="https://www.superjuice.io/pt-br/receita?type=lime&water=1082.9&peelWeight=65&citricAcid=42.9&malicAcid=21.5" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Superjuice.io</a>. Não use estas proporções para outros cítricos.</p>
+          <p>Fórmula e preparo de {citrico.nome.toLocaleLowerCase("pt-BR")} baseados no <a href={`https://www.superjuice.io/pt-br/${citrico.fonte}/`} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Superjuice.io</a>. As proporções são específicas para cada cítrico; não use para outras frutas.</p>
         </footer>
       </main>
     </div>

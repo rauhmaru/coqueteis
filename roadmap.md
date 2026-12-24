@@ -19,3 +19,4 @@
 - [x] Disponibilizar os visuais anterior e Mixologia como opções de cores independentes da aparência clara ou escura
 - [x] Auditar quantidades de todas as receitas tratando o passo a passo como fonte correta e alinhar o cadastro de ingredientes
 - [x] Criar e validar calculadora de super suco de limão-taiti com receita e etapas marcáveis
+- [x] Ampliar super suco com limão-siciliano e laranja, verificar fórmulas e etapas marcáveis
