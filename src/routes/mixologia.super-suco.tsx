@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { calcularSuperSuco, citricosSuperSuco, formatarGramas, lerPesoCasca, passosSuperSuco, type CitricoSuperSuco } from "@/lib/super-suco";
+import { calcularSuperSuco, citricosSuperSuco, conservacaoSuperSuco, formatarGramas, lerPesoCasca, passosSuperSuco, type CitricoSuperSuco } from "@/lib/super-suco";
 
 const titulo = "Super suco de cítricos — Destilados & Coquetéis";
 const descricao = "Calcule super suco de limão-taiti, limão-siciliano e laranja pelo peso das cascas, com proporções específicas e etapas marcáveis.";
@@ -67,6 +67,13 @@ function SuperSuco() {
               <Input id="peso-cascas" type="text" inputMode="decimal" value={peso} aria-invalid={!receita} aria-describedby="peso-ajuda" className="h-12 text-lg" onChange={(event) => { setPeso(event.target.value); setFeitos([]); }} />
               <p id="peso-ajuda" className="text-sm text-muted-foreground">Pese apenas a parte colorida da casca, sem a parte branca.</p>
             </div>
+            <section aria-labelledby="validade-titulo" className="space-y-3 rounded-lg border border-primary/40 bg-primary/5 p-4">
+              <h3 id="validade-titulo" className="font-medium">Conservação · {citrico.nome}</h3>
+              <p aria-live="polite" aria-atomic="true" className="text-sm"><strong>Super suco de {citrico.nome.toLocaleLowerCase("pt-BR")}: consumir em até {conservacaoSuperSuco.dias} dias após o preparo.</strong> Mantenha em garrafa limpa, bem tampada, na geladeira a até 4 °C, e anote a data de preparo.</p>
+              <p className="text-sm text-muted-foreground">Kevin Kos recomenda uma semana para as três fórmulas. É uma orientação de conservação, não uma validade sanitária comprovada: higiene, frutas e temperatura afetam o resultado. Este preparo não é pasteurizado; a acidez e a refrigeração não garantem a eliminação de microrganismos.</p>
+              <p className="text-sm text-muted-foreground">Descarte se houver mofo, gás ou alteração de cheiro ou aparência, mesmo antes do prazo. A ausência desses sinais não comprova segurança; não prove para verificar. Gestantes, crianças pequenas, idosos e pessoas imunossuprimidas devem evitar sucos não pasteurizados.</p>
+              <p className="text-xs text-muted-foreground">Fontes: <a href={conservacaoSuperSuco.fonte} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Kevin Kos — prazo de conservação</a>; <a href="https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">FDA — refrigeração</a>; <a href="https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-juice-safety" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">FDA — sucos não pasteurizados</a>.</p>
+            </section>
             {!receita ? <p role="alert" className="text-sm text-destructive">Informe um peso maior que zero em gramas. Você pode usar vírgula ou ponto decimal.</p> : (
               <div aria-live="polite" aria-atomic="true" className="space-y-4 border-t border-border pt-5">
                 <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">Adicione às suas cascas · {citrico.nome}</h3>
@@ -109,7 +116,7 @@ function SuperSuco() {
                 </li>
               ))}
             </ol> : <p className="rounded-lg border border-border p-5 text-muted-foreground">Insira o peso das cascas para gerar a receita completa.</p>}
-            {concluido && <p role="status" className="rounded-lg border border-primary/50 bg-primary/5 p-4 font-medium">Super suco pronto! Mantenha a garrafa tampada na geladeira.</p>}
+            {concluido && <p role="status" className="rounded-lg border border-primary/50 bg-primary/5 p-4 font-medium">Super suco pronto! Anote a data de preparo, mantenha a garrafa tampada na geladeira a até 4 °C e consuma em até {conservacaoSuperSuco.dias} dias, conforme a recomendação de conservação.</p>}
           </section>
         </div>
         <footer className="space-y-2 border-t border-border pt-6 text-sm text-muted-foreground">

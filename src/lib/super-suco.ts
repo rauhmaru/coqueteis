@@ -7,6 +7,12 @@ export const citricosSuperSuco = {
 
 export type CitricoSuperSuco = keyof typeof citricosSuperSuco;
 
+/** Kevin Kos recomenda uma semana para as três fórmulas; não é validação microbiológica. */
+export const conservacaoSuperSuco = {
+  dias: 7,
+  fonte: "https://www.kevinkos.com/post/how-to-get-8x-as-much-juice-from-one-citrus",
+} as const;
+
 export function calcularSuperSuco(peso: number, tipo: CitricoSuperSuco = "lime") {
   if (!Number.isFinite(peso) || peso <= 0 || !Number.isFinite(peso * 16.66 * 10)) return null;
   const proporcoes = citricosSuperSuco[tipo];
@@ -35,6 +41,6 @@ export function passosSuperSuco(receita: NonNullable<ReturnType<typeof calcularS
     { titulo: "Deixe descansar", texto: "Mantenha o pote fechado por 2 horas. Preserve todo o líquido aromático que se formar no fundo." },
     { titulo: "Bata no liquidificador", texto: `Transfira todo o conteúdo do pote para o liquidificador, inclusive o líquido. Adicione ${formatarGramas(receita.agua)} de água e bata até triturar bem as cascas.` },
     { titulo: "Esprema as frutas", texto: `Esprema ${citricosSuperSuco[tipo].frutas} que você reservou e misture o suco ao líquido batido. A quantidade depende das frutas: use o suco obtido, sem uma medida fixa.` },
-    { titulo: "Coe e engarrafe", texto: "Passe por uma peneira fina e transfira para uma garrafa limpa. Tampe e guarde na geladeira." },
+    { titulo: "Coe e engarrafe", texto: `Passe por uma peneira fina e transfira para uma garrafa limpa. Tampe, identifique a data de preparo e guarde na geladeira a até 4 °C. A recomendação para este super suco é consumir em até ${conservacaoSuperSuco.dias} dias após o preparo; não é garantia de segurança alimentar.` },
   ];
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcularSuperSuco, citricosSuperSuco, formatarGramas, lerPesoCasca, passosSuperSuco, type CitricoSuperSuco } from "./super-suco";
+import { calcularSuperSuco, citricosSuperSuco, conservacaoSuperSuco, formatarGramas, lerPesoCasca, passosSuperSuco, type CitricoSuperSuco } from "./super-suco";
 
 describe("Super suco de limão-taiti", () => {
   it("reproduz as medidas do link enviado para 65 g de casca", () => {
@@ -48,5 +48,8 @@ describe("Super suco de outros cítricos", () => {
     else expect(passos[1]?.texto).toContain(`${formatarGramas(receita.malico)} de ácido málico`);
     expect(passos[3]?.texto).toContain(`${formatarGramas(receita.agua)} de água`);
     expect(passos[4]?.texto).toContain(citricosSuperSuco[tipo].frutas);
+    expect(conservacaoSuperSuco.dias).toBe(7);
+    expect(passos[5]?.texto).toContain("até 7 dias após o preparo");
+    expect(passos[5]?.texto).toContain("não é garantia de segurança alimentar");
   });
 });
