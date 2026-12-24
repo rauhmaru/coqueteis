@@ -20,6 +20,7 @@ export type Database = {
           id: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -38,6 +39,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comentario_id: string
           created_at?: string
@@ -64,6 +66,7 @@ export type Database = {
           id: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -85,6 +88,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drink_id: string
@@ -124,6 +128,7 @@ export type Database = {
           created_at: string
           drink_id: string
         }
+        ComputedFields: never
         Insert: {
           categoria_id: string
           created_at?: string
@@ -165,6 +170,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drink_id: string
@@ -202,6 +208,7 @@ export type Database = {
           quantidade: number | null
           unidade: string
         }
+        ComputedFields: never
         Insert: {
           drink_id: string
           ingrediente_id: string
@@ -246,6 +253,7 @@ export type Database = {
           drink_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drink_id: string
@@ -279,6 +287,7 @@ export type Database = {
           new_id: string
           old_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           new_id: string
@@ -317,6 +326,7 @@ export type Database = {
           removido_por: string
           removido_por_email: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drink_id?: string | null
@@ -351,11 +361,12 @@ export type Database = {
           imagem_url: string | null
           metodo_preparo: string | null
           nome: string
-          passos: Json
+          passos: NonNullable<Json>
           preparo: string
           publicado: boolean
           slug: string | null
         }
+        ComputedFields: never
         Insert: {
           copo?: string | null
           created_at?: string
@@ -367,7 +378,7 @@ export type Database = {
           imagem_url?: string | null
           metodo_preparo?: string | null
           nome: string
-          passos?: Json
+          passos?: NonNullable<Json>
           preparo?: string
           publicado?: boolean
           slug?: string | null
@@ -383,7 +394,7 @@ export type Database = {
           imagem_url?: string | null
           metodo_preparo?: string | null
           nome?: string
-          passos?: Json
+          passos?: NonNullable<Json>
           preparo?: string
           publicado?: boolean
           slug?: string | null
@@ -399,6 +410,7 @@ export type Database = {
           nome: string
           quantidade: number
         }
+        ComputedFields: never
         Insert: {
           categoria_id?: string | null
           created_at?: string
@@ -436,6 +448,7 @@ export type Database = {
           user_id: string
           volume_garrafa_ml: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -481,6 +494,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           conteudo_markdown: string
           created_at?: string
@@ -520,6 +534,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -556,6 +571,7 @@ export type Database = {
           user_canonical: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           consultado_em?: string
           consultado_por?: string | null
@@ -607,6 +623,7 @@ export type Database = {
           total_urls: number | null
           warnings: number | null
         }
+        ComputedFields: never
         Insert: {
           acao?: string
           criado_em?: string
@@ -644,6 +661,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -669,6 +687,7 @@ export type Database = {
           tipo_navegacao: string | null
           valor: number
         }
+        ComputedFields: never
         Insert: {
           avaliacao?: string | null
           conexao?: string | null
@@ -705,6 +724,7 @@ export type Database = {
           total_curtidas: number | null
           total_ingredientes: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -731,7 +751,7 @@ export type Database = {
       }
     }
     Functions: {
-      admin_metricas: { Args: never; Returns: Json }
+      admin_metricas: { Args: Record<PropertyKey, never>; Returns: Json }
       buscar_drinks: {
         Args: {
           _categorias?: string[]
