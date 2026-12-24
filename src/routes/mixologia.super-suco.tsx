@@ -119,6 +119,27 @@ function SuperSuco() {
             {concluido && <p role="status" className="rounded-lg border border-primary/50 bg-primary/5 p-4 font-medium">Super suco pronto! Anote a data de preparo, mantenha a garrafa tampada na geladeira a até 4 °C e consuma em até {conservacaoSuperSuco.dias} dias, conforme a recomendação de conservação.</p>}
           </section>
         </div>
+        <section aria-labelledby="acidos-titulo" className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.25em] text-primary">Entenda sua receita</p>
+            <h2 id="acidos-titulo" className="font-serif text-3xl">Para que serve cada ácido?</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">Os ácidos ajustam o sabor azedo da mistura de água, cascas e suco fresco. O aroma vem principalmente dos óleos das cascas; os ácidos não substituem esse aroma e ajudam a equilibrar a doçura dos coquetéis.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="space-y-3 rounded-lg border border-border p-4">
+              <h3 className="flex items-center gap-2 text-lg font-medium"><FlaskConical className="size-5 shrink-0 text-primary" aria-hidden="true" />Ácido cítrico</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">É encontrado naturalmente em limões e outros cítricos. Dá a acidez característica associada ao limão e compensa a diluição com água, criando uma base ácida para os drinks.</p>
+              <p className="text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Nesta calculadora:</strong> aparece nas três receitas. No limão-siciliano, é o único ácido adicionado; no limão-taiti e na laranja, é combinado com o málico.</p>
+            </article>
+            <article className="space-y-3 rounded-lg border border-border p-4">
+              <h3 className="flex items-center gap-2 text-lg font-medium"><FlaskConical className="size-5 shrink-0 text-primary" aria-hidden="true" />Ácido málico</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">Complementa o cítrico com outro perfil de acidez, frequentemente descrito como o azedinho da maçã verde. Isso não significa adicionar aroma de maçã: ele ajusta a sensação ácida da mistura.</p>
+              <p className="text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">Nesta calculadora:</strong> compõe a mistura ácida do limão-taiti e entra em menor proporção na laranja. Não é necessário na fórmula de limão-siciliano.</p>
+            </article>
+          </div>
+          <p className="text-sm leading-relaxed text-muted-foreground">Na laranja, a combinação transforma o suco em uma base mais ácida para coquetéis, não em uma cópia do suco doce. Use ácidos de grau alimentício, pese as quantidades indicadas e não troque um pelo outro na mesma medida. Eles não esterilizam o suco nem dispensam a refrigeração e os cuidados de conservação.</p>
+          <p className="text-xs text-muted-foreground">Saiba mais: <a href={conservacaoSuperSuco.fonte} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Kevin Kos — fórmulas de super suco</a> e <a href="https://punchdrink.com/articles/acid-adjusting-easy-techniques/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">PUNCH — perfil dos ácidos em coquetéis</a>.</p>
+        </section>
         <footer className="space-y-2 border-t border-border pt-6 text-sm text-muted-foreground">
           <p>Você também vai precisar de pote com tampa, liquidificador, peneira fina e garrafa limpa.</p>
           <p>Fórmula e preparo de {citrico.nome.toLocaleLowerCase("pt-BR")} baseados no <a href={`https://www.superjuice.io/pt-br/${citrico.fonte}/`} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Superjuice.io</a>. As proporções são específicas para cada cítrico; não use para outras frutas.</p>
