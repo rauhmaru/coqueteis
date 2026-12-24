@@ -45,6 +45,7 @@ import { Route as MixologiaGeloRouteImport } from './routes/mixologia.gelo'
 import { Route as MixologiaMateriaisRouteImport } from './routes/mixologia.materiais'
 import { Route as MixologiaOrigemRouteImport } from './routes/mixologia.origem'
 import { Route as MixologiaSaboresRouteImport } from './routes/mixologia.sabores'
+import { Route as MixologiaSuperSucoRouteImport } from './routes/mixologia.super-suco'
 import { Route as MixologiaTecnicasRouteImport } from './routes/mixologia.tecnicas'
 import { Route as MixologiaTiposRouteImport } from './routes/mixologia.tipos'
 import { Route as MixologiaVideosRouteImport } from './routes/mixologia.videos'
@@ -246,6 +247,11 @@ const MixologiaSaboresRoute = MixologiaSaboresRouteImport.update({
   path: '/sabores',
   getParentRoute: () => MixologiaRoute,
 } as any)
+const MixologiaSuperSucoRoute = MixologiaSuperSucoRouteImport.update({
+  id: '/super-suco',
+  path: '/super-suco',
+  getParentRoute: () => MixologiaRoute,
+} as any)
 const MixologiaTecnicasRoute = MixologiaTecnicasRouteImport.update({
   id: '/tecnicas',
   path: '/tecnicas',
@@ -374,6 +380,7 @@ export interface FileRoutesByFullPath {
   '/mixologia/materiais': typeof MixologiaMateriaisRoute
   '/mixologia/origem': typeof MixologiaOrigemRoute
   '/mixologia/sabores': typeof MixologiaSaboresRoute
+  '/mixologia/super-suco': typeof MixologiaSuperSucoRoute
   '/mixologia/tecnicas': typeof MixologiaTecnicasRoute
   '/mixologia/tipos': typeof MixologiaTiposRoute
   '/mixologia/videos': typeof MixologiaVideosRoute
@@ -424,6 +431,7 @@ export interface FileRoutesByTo {
   '/mixologia/materiais': typeof MixologiaMateriaisRoute
   '/mixologia/origem': typeof MixologiaOrigemRoute
   '/mixologia/sabores': typeof MixologiaSaboresRoute
+  '/mixologia/super-suco': typeof MixologiaSuperSucoRoute
   '/mixologia/tecnicas': typeof MixologiaTecnicasRoute
   '/mixologia/tipos': typeof MixologiaTiposRoute
   '/mixologia/videos': typeof MixologiaVideosRoute
@@ -480,6 +488,7 @@ export interface FileRoutesById {
   '/mixologia/materiais': typeof MixologiaMateriaisRoute
   '/mixologia/origem': typeof MixologiaOrigemRoute
   '/mixologia/sabores': typeof MixologiaSaboresRoute
+  '/mixologia/super-suco': typeof MixologiaSuperSucoRoute
   '/mixologia/tecnicas': typeof MixologiaTecnicasRoute
   '/mixologia/tipos': typeof MixologiaTiposRoute
   '/mixologia/videos': typeof MixologiaVideosRoute
@@ -536,6 +545,7 @@ export interface FileRouteTypes {
     | '/mixologia/materiais'
     | '/mixologia/origem'
     | '/mixologia/sabores'
+    | '/mixologia/super-suco'
     | '/mixologia/tecnicas'
     | '/mixologia/tipos'
     | '/mixologia/videos'
@@ -586,6 +596,7 @@ export interface FileRouteTypes {
     | '/mixologia/materiais'
     | '/mixologia/origem'
     | '/mixologia/sabores'
+    | '/mixologia/super-suco'
     | '/mixologia/tecnicas'
     | '/mixologia/tipos'
     | '/mixologia/videos'
@@ -641,6 +652,7 @@ export interface FileRouteTypes {
     | '/mixologia/materiais'
     | '/mixologia/origem'
     | '/mixologia/sabores'
+    | '/mixologia/super-suco'
     | '/mixologia/tecnicas'
     | '/mixologia/tipos'
     | '/mixologia/videos'
@@ -940,6 +952,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MixologiaSaboresRouteImport
       parentRoute: typeof MixologiaRoute
     }
+    '/mixologia/super-suco': {
+      id: '/mixologia/super-suco'
+      path: '/super-suco'
+      fullPath: '/mixologia/super-suco'
+      preLoaderRoute: typeof MixologiaSuperSucoRouteImport
+      parentRoute: typeof MixologiaRoute
+    }
     '/mixologia/tecnicas': {
       id: '/mixologia/tecnicas'
       path: '/tecnicas'
@@ -1156,6 +1175,7 @@ interface MixologiaRouteChildren {
   MixologiaMateriaisRoute: typeof MixologiaMateriaisRoute
   MixologiaOrigemRoute: typeof MixologiaOrigemRoute
   MixologiaSaboresRoute: typeof MixologiaSaboresRoute
+  MixologiaSuperSucoRoute: typeof MixologiaSuperSucoRoute
   MixologiaTecnicasRoute: typeof MixologiaTecnicasRoute
   MixologiaTiposRoute: typeof MixologiaTiposRoute
   MixologiaVideosRoute: typeof MixologiaVideosRoute
@@ -1171,6 +1191,7 @@ const MixologiaRouteChildren: MixologiaRouteChildren = {
   MixologiaMateriaisRoute: MixologiaMateriaisRoute,
   MixologiaOrigemRoute: MixologiaOrigemRoute,
   MixologiaSaboresRoute: MixologiaSaboresRoute,
+  MixologiaSuperSucoRoute: MixologiaSuperSucoRoute,
   MixologiaTecnicasRoute: MixologiaTecnicasRoute,
   MixologiaTiposRoute: MixologiaTiposRoute,
   MixologiaVideosRoute: MixologiaVideosRoute,
