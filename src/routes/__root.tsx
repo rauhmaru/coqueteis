@@ -71,6 +71,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Destilados & Coquetéis — Receitas e mixologia" },
       { name: "description", content: "Gerencie ingredientes, categorias e receitas de coquetéis em um só lugar." },
       { name: "google-site-verification", content: "ewfn-Ehh0dtJpS3nrZr0IB4UKwh28X0Lvb78TLou6kY" },
+      { name: "google-adsense-account", content: "ca-pub-0456406869787468" },
       { property: "og:title", content: "Destilados & Coquetéis — Receitas e mixologia" },
       { property: "og:description", content: "Gerencie ingredientes, categorias e receitas de coquetéis em um só lugar." },
       { property: "og:type", content: "website" },
