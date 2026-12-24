@@ -15,6 +15,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/drinks", changefreq: "weekly", priority: "0.9" },
   { path: "/mixologia", changefreq: "monthly", priority: "0.8" },
+  { path: "/mixologia/super-suco", changefreq: "monthly", priority: "0.7" },
   { path: "/mixologia/origem", changefreq: "yearly", priority: "0.6" },
   { path: "/mixologia/tipos", changefreq: "yearly", priority: "0.6" },
   { path: "/mixologia/materiais", changefreq: "yearly", priority: "0.6" },
