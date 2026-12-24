@@ -144,6 +144,22 @@ function HomePage() {
           </div>
         </section>
 
+        <section aria-labelledby="super-suco-titulo" className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-5 sm:p-6">
+          <p className="text-xs uppercase tracking-[0.3em] text-primary">Mais sabor, menos desperdício</p>
+          <h2 id="super-suco-titulo" className="mt-2 font-serif text-2xl text-foreground sm:text-3xl">
+            Transforme suas cascas em super suco
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Escolha limão-taiti, limão-siciliano ou laranja, informe o peso das cascas e descubra as medidas para preparar seu super suco, com etapas marcáveis e orientações de conservação.
+          </p>
+          <Link
+            to="/mixologia/super-suco"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary px-5 text-sm font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Calcular meu super suco <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </section>
+
         <section className="max-w-2xl mx-auto">
           <StatCard
             icon={<Martini className="h-6 w-6" />}
